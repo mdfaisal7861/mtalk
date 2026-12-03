@@ -1,61 +1,65 @@
-# MTalk 3D अवतार
+# MTalk 3D Avatar
 
-ब्राउज़र में चलने वाला, पूरी तरह rigged 3D कैरेक्टर: चलता है, दौड़ता है, कूदता है, हाव-भाव करता है और बोलते समय होंठ हिलाता है। मॉडल कोड से बनता है (कोई बाहरी 3D फ़ाइल नहीं चाहिए) और GLB के रूप में एक्सपोर्ट हो सकता है।
+A fully rigged 3D character that runs in the browser: it walks, runs, jumps, gestures and moves its lips when it speaks. The model is built in code (no external 3D file needed) and can be exported as a GLB.
 
-![अवतार](preview.jpg)
+![Avatar](preview.jpg)
 
-## चलाना
+## Try it without building
+
+Open `standalone/mtalk-avatar.html` in Chrome or Safari. It is the whole app in one file.
+
+## Run from source
 
 ```bash
 cd avatar-3d
 npm install
-npm run dev      # फिर दिखाया गया पता ब्राउज़र में खोलें
-npm run build    # dist/ में स्थिर साइट
+npm run dev      # then open the address it prints
+npm run build    # static site in dist/
 ```
 
-## कंट्रोल
+## Controls
 
-| काम | मोबाइल | कीबोर्ड |
+| Action | Phone | Keyboard |
 | --- | --- | --- |
-| चलना | जॉयस्टिक, या ज़मीन पर टैप | WASD / तीर |
-| दौड़ना | "दौड़" बटन, या जॉयस्टिक पूरा धकेलें | Shift |
-| कूदना | "कूदो" | Space |
-| हाव-भाव | हाथ हिलाओ, नमस्ते, नाचो, ताली, हाँ, ना | 1–6 |
-| भाव | सामान्य, खुश, हैरान, गुस्सा, उदास | — |
-| बोलना | टेक्स्ट लिखकर "बोलो" | Enter |
-| माइक से होंठ | 🎤 | — |
-| कैमरा | खींचकर घुमाएँ, पिंच से ज़ूम | माउस |
+| Walk | Joystick, or tap the ground | WASD / arrows |
+| Run | "Run" button, or push the joystick all the way | Shift |
+| Jump | "Jump" | Space |
+| Gestures | Wave, Namaste, Dance, Clap, Yes, No | 1–6 |
+| Mood | Neutral, Happy, Surprised, Angry, Sad | — |
+| Speak | Type text and press "Speak" | Enter |
+| Lips from microphone | 🎤 | — |
+| Camera | Drag to rotate, pinch to zoom | Mouse |
 
-आवाज़ ब्राउज़र की अपनी speech synthesis से आती है। जिस डिवाइस पर हिंदी/अंग्रेज़ी आवाज़ नहीं है वहाँ अवतार चुपचाप होंठ हिलाता है और बोला गया टेक्स्ट बबल में दिखता है।
+The voice comes from the browser's own speech synthesis, in English or Hindi depending on the text. On a device with no matching voice the avatar moves its lips silently and shows the text in a bubble.
 
-## अपने कोड से चलाना
+## Driving it from your own code
 
-पेज `window.mtalkAvatar` देता है:
+The page exposes `window.mtalkAvatar`:
 
 ```js
-mtalkAvatar.say('नमस्ते!');        // बोलो (Promise लौटाता है)
+mtalkAvatar.say('Hello!');         // speak (returns a Promise)
 mtalkAvatar.play('wave');          // wave | namaste | dance | clap | nod | shake | jump
 mtalkAvatar.mood('happy');         // neutral | happy | surprised | angry | sad
-mtalkAvatar.walkTo(1.5, -2);       // ज़मीन के x, z तक चलकर जाओ
+mtalkAvatar.walkTo(1.5, -2);       // walk to ground position x, z
 await mtalkAvatar.exportGLB();     // ArrayBuffer
 ```
 
-किसी AI या चैट से जोड़ना हो तो उसका जवाब `say()` में भेज दें।
+To connect an AI or chat, pass its reply to `say()`.
 
-## GLB मॉडल
+## GLB model
 
-`models/mtalk-avatar.glb` (या पेज का "GLB डाउनलोड" बटन) में है:
+`models/mtalk-avatar.glb` (or the page's "Download GLB" button) contains:
 
-- T-pose में पूरा मॉडल, नाम वाले जोड़: `Hips, Torso, Head, Shoulder/Elbow/Wrist/Fingers L·R, Hip/Knee/Ankle L·R`
-- मुँह के 4 morph target: `open, wide, round, smile`
-- 11 एनिमेशन क्लिप: `Idle, Walk, Run, Jump, Wave, Namaste, Clap, Nod, Shake, Dance, Talk`
+- The full model in a T-pose with named joints: `Hips, Torso, Head, Shoulder/Elbow/Wrist/Fingers L·R, Hip/Knee/Ankle L·R`
+- 4 mouth morph targets: `open, wide, round, smile`
+- 11 animation clips: `Idle, Walk, Run, Jump, Wave, Namaste, Clap, Nod, Shake, Dance, Talk`
 
-इसे Blender, Unity, Unreal या किसी भी glTF व्यूअर में खोला जा सकता है। शरीर अलग-अलग कठोर हिस्सों से बना है (skinned mesh नहीं), इसलिए जोड़ों पर गोले दिखते हैं — खिलौने जैसा रूप जान-बूझकर है।
+It opens in Blender, Unity, Unreal or any glTF viewer. The body is made of separate rigid parts (not a skinned mesh), so ball joints are visible; the toy-like look is deliberate.
 
-## कोड कहाँ है
+## Where the code is
 
-- `src/avatar/build.js` — मॉडल की ज्योमेट्री, रंग और जोड़
-- `src/avatar/animations.js` — सारे पोज़ और क्लिप
-- `src/avatar/avatar.js` — चलना, मिलाना (blending), चेहरा, GLB के लिए बेकिंग
-- `src/speech.js` — बोलना और होंठ मिलाना
-- `src/main.js` — सीन, कैमरा, इनपुट और बटन
+- `src/avatar/build.js` — model geometry, colours and joints
+- `src/avatar/animations.js` — all poses and clips
+- `src/avatar/avatar.js` — locomotion, blending, face, baking for GLB
+- `src/speech.js` — speech and lip sync
+- `src/main.js` — scene, camera, input and buttons

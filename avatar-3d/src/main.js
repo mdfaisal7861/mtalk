@@ -238,7 +238,7 @@ micBtn?.addEventListener('click', async () => {
     micBtn.setAttribute('aria-pressed', String(on));
   } catch (err) {
     micBtn.setAttribute('aria-pressed', 'false');
-    speech.onText('माइक की अनुमति नहीं मिली।');
+    speech.onText('Microphone permission was not granted.');
     setTimeout(() => { if (!speech.speaking) speech.onText(''); }, 2500);
   }
 });
@@ -254,12 +254,12 @@ const exportBtn = document.getElementById('btn-export');
 exportBtn?.addEventListener('click', async () => {
   const label = exportBtn.textContent;
   exportBtn.disabled = true;
-  exportBtn.textContent = 'बन रहा है…';
+  exportBtn.textContent = 'Building…';
   try {
     download(await exportGLB(avatar), 'mtalk-avatar.glb');
   } catch (err) {
     console.error(err);
-    exportBtn.textContent = 'एक्सपोर्ट नहीं हुआ';
+    exportBtn.textContent = 'Export failed';
     await new Promise((r) => setTimeout(r, 1800));
   }
   exportBtn.textContent = label;

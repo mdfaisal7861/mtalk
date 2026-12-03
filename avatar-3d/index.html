@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#2b2d31" />
+  <title>MTalk 3D Avatar</title>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D avatar"></canvas>
+  <div id="bubble" hidden></div>
+
+  <header id="top">
+    <div class="brand"><strong>MTalk</strong><span>3D Avatar</span></div>
+    <div class="top-actions">
+      <button id="btn-cam" class="ghost" title="Reset camera">Camera</button>
+      <button id="btn-export" class="ghost" title="Download the GLB model">Download GLB</button>
+    </div>
+  </header>
+
+  <div id="joystick" aria-label="Joystick to move"><div class="knob"></div></div>
+  <div id="pad">
+    <button id="btn-run" class="round" aria-pressed="false">Run</button>
+    <button id="btn-jump" class="round primary">Jump</button>
+  </div>
+
+  <section id="panel">
+    <div class="row" id="actions">
+      <button data-act="wave">👋 Wave</button>
+      <button data-act="namaste">🙏 Namaste</button>
+      <button data-act="dance">🕺 Dance</button>
+      <button data-act="clap">👏 Clap</button>
+      <button data-act="nod">Yes</button>
+      <button data-act="shake">No</button>
+    </div>
+    <div class="row" id="moods">
+      <span class="label">Mood</span>
+      <button data-mood="neutral" class="on">Neutral</button>
+      <button data-mood="happy">Happy</button>
+      <button data-mood="surprised">Surprised</button>
+      <button data-mood="angry">Angry</button>
+      <button data-mood="sad">Sad</button>
+    </div>
+    <form id="talk" autocomplete="off">
+      <input id="say" type="text" placeholder="Type here and the avatar will say it…" value="Hello! I am your 3D avatar." enterkeyhint="send" />
+      <button type="submit" class="primary">Speak</button>
+      <button type="button" id="btn-mic" title="Move the lips with your microphone" aria-pressed="false">🎤</button>
+    </form>
+    <p id="hint">Tap the ground or use the joystick / WASD to move · drag to rotate</p>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#2b2d31" />
+  <title>MTalk 3D अवतार</title>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D अवतार"></canvas>
+  <div id="bubble" hidden></div>
+
+  <header id="top">
+    <div class="brand"><strong>MTalk</strong><span>3D अवतार</span></div>
+    <div class="top-actions">
+      <button id="btn-cam" class="ghost" title="कैमरा रीसेट">कैमरा</button>
+      <button id="btn-export" class="ghost" title="GLB मॉडल डाउनलोड करें">GLB डाउनलोड</button>
+    </div>
+  </header>
+
+  <div id="joystick" aria-label="चलाने के लिए जॉयस्टिक"><div class="knob"></div></div>
+  <div id="pad">
+    <button id="btn-run" class="round" aria-pressed="false">दौड़</button>
+    <button id="btn-jump" class="round primary">कूदो</button>
+  </div>
+
+  <section id="panel">
+    <div class="row" id="actions">
+      <button data-act="wave">👋 हाथ हिलाओ</button>
+      <button data-act="namaste">🙏 नमस्ते</button>
+      <button data-act="dance">🕺 नाचो</button>
+      <button data-act="clap">👏 ताली</button>
+      <button data-act="nod">हाँ</button>
+      <button data-act="shake">ना</button>
+    </div>
+    <div class="row" id="moods">
+      <span class="label">भाव</span>
+      <button data-mood="neutral" class="on">सामान्य</button>
+      <button data-mood="happy">खुश</button>
+      <button data-mood="surprised">हैरान</button>
+      <button data-mood="angry">गुस्सा</button>
+      <button data-mood="sad">उदास</button>
+    </div>
+    <form id="talk" autocomplete="off">
+      <input id="say" type="text" placeholder="यहाँ लिखो, अवतार बोलेगा…" value="नमस्ते! मैं आपका 3D अवतार हूँ।" enterkeyhint="send" />
+      <button type="submit" class="primary">बोलो</button>
+      <button type="button" id="btn-mic" title="माइक से होंठ चलाओ" aria-pressed="false">🎤</button>
+    </form>
+    <p id="hint">ज़मीन पर टैप करो या जॉयस्टिक / WASD से चलाओ · घुमाने के लिए खींचो</p>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

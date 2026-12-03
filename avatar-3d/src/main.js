@@ -6,6 +6,13 @@ import { Speech } from './speech.js';
 import { exportGLB, download } from './exporter.js';
 import './style.css';
 
+// Hosted previews run in a sandboxed frame where downloads and the microphone
+// are unavailable, so those two buttons are left out of that build.
+if (import.meta.env.VITE_EMBED === '1') {
+  document.getElementById('btn-export').remove();
+  document.getElementById('btn-mic').remove();
+}
+
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: new URLSearchParams(location.search).has('capture') });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -225,7 +232,7 @@ document.getElementById('talk').addEventListener('submit', (e) => {
 });
 
 const micBtn = document.getElementById('btn-mic');
-micBtn.addEventListener('click', async () => {
+micBtn?.addEventListener('click', async () => {
   try {
     const on = await speech.toggleMic();
     micBtn.setAttribute('aria-pressed', String(on));
@@ -244,7 +251,7 @@ function resetCamera() {
 document.getElementById('btn-cam').addEventListener('click', resetCamera);
 
 const exportBtn = document.getElementById('btn-export');
-exportBtn.addEventListener('click', async () => {
+exportBtn?.addEventListener('click', async () => {
   const label = exportBtn.textContent;
   exportBtn.disabled = true;
   exportBtn.textContent = 'बन रहा है…';
